@@ -13,7 +13,7 @@
 Из корня репозитория:
 
 ```bash
-go run ./services/shop-management/cmd/shop-management | go run ./services/main/cmd/main
+go run ./services/shop-management/cmd | go run ./services/main/cmd
 ```
 
 Ожидаемый вывод:
@@ -21,6 +21,8 @@ go run ./services/shop-management/cmd/shop-management | go run ./services/main/c
 ```text
 main service: coffee has stock change -2
 ```
+
+В обоих сервисах точка входа — `cmd/main.go`. Она импортирует `github.com/HardCoreDevMachine/go-workspace-example/contracts/shop/v1`: это пакет из другого Go-модуля. `go.work` направляет этот импорт в локальную папку `contracts`.
 
 Первая команда публикует JSON-сообщение `InventoryAdjusted` в stdout. Вторая читает его из stdin и применяет к своей локальной проекции. В реальном проекте между ними будут HTTP, gRPC или очередь; внутренние пакеты сервисов друг друга не импортируют.
 

@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 
+	shopv1 "github.com/HardCoreDevMachine/go-workspace-example/contracts/shop/v1"
 	"github.com/HardCoreDevMachine/go-workspace-example/services/shop-management/internal/inventory"
 )
 
@@ -15,7 +16,11 @@ func main() {
 		log.Fatal(err)
 	}
 
-	if err := json.NewEncoder(os.Stdout).Encode(event); err != nil {
+	if err := publish(event); err != nil {
 		log.Fatal(err)
 	}
+}
+
+func publish(event shopv1.InventoryAdjusted) error {
+	return json.NewEncoder(os.Stdout).Encode(event)
 }
